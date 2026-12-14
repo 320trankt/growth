@@ -1,0 +1,19 @@
+name: notes-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Markdown lint
+        run: npx --yes markdownlint-cli2 "**/*.md" "#templates" "#node_modules"
+      - name: Frontmatter has type
+        run: |
+          missing=$(grep -rL --include='*.md' '^type:' learning projects career decisions \
+            | grep -v '/README.md$' | grep -v 'til.md$' | grep -v 'brag-doc.md$' || true)
+          if [ -n "$missing" ]; then echo "Missing 'type:' frontmatter:"; echo "$missing"; exit 1; fi

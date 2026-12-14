@@ -1,0 +1,6 @@
+# Obsidian, if you ever open the repo as a vault
+.obsidian/workspace*.json
+.obsidian/cache
+# OS and editor
+.DS_Store
+.vscode/

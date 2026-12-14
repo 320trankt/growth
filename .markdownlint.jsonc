@@ -1,0 +1,15 @@
+{
+  // Notes are prose. Keep the rules that catch real mistakes (broken headings,
+  // bad links, duplicate siblings) and drop the whitespace-style ones.
+  "default": true,
+  "MD009": false,   // trailing spaces (empty "- " bullets in templates)
+  "MD012": false,   // multiple blank lines
+  "MD013": false,   // line length
+  "MD022": false,   // blank lines around headings
+  "MD024": { "siblings_only": true }, // repeated dated headings are fine
+  "MD031": false,   // blank lines around code fences
+  "MD032": false,   // blank lines around lists
+  "MD033": false,   // inline HTML
+  "MD041": false,   // first line after frontmatter
+  "MD060": false    // table pipe spacing
+}
